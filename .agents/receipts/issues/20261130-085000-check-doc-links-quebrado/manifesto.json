@@ -1,0 +1,37 @@
+{
+  "contract": "dex.issue.manifest.v1",
+  "run_id": "20261130-085000-check-doc-links-quebrado",
+  "previous_run_id": null,
+  "observed_at": "2026-11-30T08:50:00Z",
+  "status": "preparado",
+  "authorization": {
+    "origem": "revisao de notificacoes do GitHub pedida pelo dono",
+    "escopo": "TRACKER local offline do openbot",
+    "publicacao_autorizada": false
+  },
+  "target": { "host": "local", "owner_repo": "dex-agent/openbot (workspace)", "visibilidade": null },
+  "item_key": "openbot/check-doc-links-quebrado",
+  "title": "check:doc-links quebra o Check da CI na main",
+  "kind": "bug",
+  "sources": [
+    { "path": "gh run view 46040669712 --repo dex-agent/openbot (job Check 140647410664)", "revisao": "2026-11-27", "limite": "log da CI" },
+    { "path": ".agents/TRACKER/issues/0001-autorizar-perfil-externo-do-chrome.md", "revisao": "2026-11-30", "limite": "link para receipt ausente" },
+    { "path": "AGENTS.md:453", "revisao": "2026-11-30", "limite": "link para .agents/ESTACIONAMENTO.md ausente" }
+  ],
+  "deduplication": {
+    "consultas": ["TRACKER do openbot (itens 0001-0003)", "grep no CHECK log por caminhos"],
+    "candidatos": [],
+    "decisao": "criar item novo"
+  },
+  "requested_metadata": {},
+  "artifacts": {
+    "corpo": { "path": "corpo-issue.md", "sha256": "d6d2eaf2960a011e07315b46632787b9b750558f6c2eae7c4ae062b90a715bae" },
+    "laudo": { "path": "laudo.md", "sha256": "64ff5aefc40c0bded7c8117d1bbeedc00391be2e90e2bf2e3872065e02a9570e" }
+  },
+  "review": { "metodo": "revisao propria", "findings": ["outros 13 jobs verdes", "problema documental, nao de codigo"] },
+  "validation": { "procedimento": "log da CI + ls dos caminhos", "resultado": "3 links quebrados confirmados", "limitacoes": "sem execucao do script local" },
+  "publication": { "ferramenta": "tracker-local", "acao": null, "tentativas": [], "numero": null, "url": null, "verified_at": null },
+  "remote": { "estado": "local", "titulo": null, "corpo": null, "metadados": null, "updated_at": null, "divergencias": [] },
+  "gaps": [{ "motivo": "receipt do 0001 ausente", "impacto": "link morto", "owner": "sessao do projeto", "quando": "proxima cura" }],
+  "risks": ["main vermelha bloqueia leitura de PRs"]
+}

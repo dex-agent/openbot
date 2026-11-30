@@ -1,0 +1,37 @@
+{
+  "contract": "dex.issue.manifest.v1",
+  "run_id": "20261130-085100-discord-webhook-vazio",
+  "previous_run_id": null,
+  "observed_at": "2026-11-30T08:51:00Z",
+  "status": "preparado",
+  "authorization": {
+    "origem": "revisao de notificacoes do GitHub pedida pelo dono",
+    "escopo": "TRACKER local offline do openbot",
+    "publicacao_autorizada": false
+  },
+  "target": { "host": "local", "owner_repo": "dex-agent/openbot (workspace)", "visibilidade": null },
+  "item_key": "openbot/discord-webhook-vazio",
+  "title": "Anuncio mobile no Discord falha a cada 30 min no fork",
+  "kind": "bug",
+  "sources": [
+    { "path": "gh run view 46202607019 --repo dex-agent/openbot (job Post on Discord)", "revisao": "2026-11-28", "limite": "log da CI; segredo nao lido" },
+    { "path": ".github/workflows/mobile-release-announcement.yml", "revisao": "2026-11-30", "limite": "cron 17,47 * * * *" },
+    { "path": "gh run list --status failure (5 runs consecutivas)", "revisao": "2026-11-30", "limite": "mesma causa" }
+  ],
+  "deduplication": {
+    "consultas": ["TRACKER do openbot", "grep Discord/webhook nos itens"],
+    "candidatos": [],
+    "decisao": "criar item novo"
+  },
+  "requested_metadata": {},
+  "artifacts": {
+    "corpo": { "path": "corpo-issue.md", "sha256": "6506a6ba484af228bf59550c2fa8c69240c35206b4537a11d87d10f37ab584e1" },
+    "laudo": { "path": "laudo.md", "sha256": "0a8345d5ee038fb52ac1652158e8a24d5b4beba85b0d851b89f9e07ad338c3e1" }
+  },
+  "review": { "metodo": "revisao propria", "findings": ["variavel vazia no log", "cron explica a repeticao"] },
+  "validation": { "procedimento": "leitura do log da run mais recente + lista de falhas", "resultado": "DISCORD_MOBILE_RELEASE_WEBHOOK_URL vazio; exit 1", "limitacoes": "sem teste de post real" },
+  "publication": { "ferramenta": "tracker-local", "acao": null, "tentativas": [], "numero": null, "url": null, "verified_at": null },
+  "remote": { "estado": "local", "titulo": null, "corpo": null, "metadados": null, "updated_at": null, "divergencias": [] },
+  "gaps": [{ "motivo": "decisao do dono pendente", "impacto": "workflow segue vermelho", "owner": "dono do fork", "quando": "proxima configuracao de Actions" }],
+  "risks": ["notificacoes de falha mascaram CI real"]
+}
