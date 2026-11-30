@@ -1,0 +1,65 @@
+{
+  "contract": "dex.issue.manifest.v1",
+  "run_id": "20261130-053800-zcode-handles-travam-app-asar",
+  "previous_run_id": null,
+  "observed_at": "2026-11-30T05:38:00Z",
+  "status": "preparado",
+  "authorization": {
+    "origem": "sessao do projeto no ciclo 0.81.3 (receita rebase-repo-build-release)",
+    "escopo": "TRACKER local offline do openbot",
+    "publicacao_autorizada": false
+  },
+  "target": {
+    "host": "local",
+    "owner_repo": "dex-agent/openbot (workspace)",
+    "visibilidade": null
+  },
+  "item_key": "openbot/zcode-handles-app-asar",
+  "title": "Handles do ZCode travam app.asar e bloqueiam build e limpeza",
+  "kind": "bug",
+  "sources": [
+    { "path": "handle64.exe -nobanner -accepteula (Sysinternals, .openbot-build/sysinternals-handle)", "revisao": "2026-11-30", "limite": "pids do host no instante da medicao" },
+    { "path": "bun install --frozen-lockfile (postinstall EBUSY)", "revisao": "2026-11-30", "limite": "sem stack trace do processo que abriu o handle" },
+    { "path": "dist/ dist-0.80.0/ dist-0.81.3/ (ls, du)", "revisao": "2026-11-30", "limite": "tamanho do residuo 0.80.0 = 726M" },
+    { "path": "~/.agents/workflow/rebase-repo-build-release/WORKFLOW.md v1.0.4", "revisao": "2026-11-30", "limite": "gotcha documentado nesta janela" }
+  ],
+  "deduplication": {
+    "consultas": ["grep no .agents/TRACKER do openbot", "barata scan app\\.asar (22 matches em 29 arquivos)"],
+    "candidatos": ["ISSUE-LOCAL-0001 (perfil do Chrome) — sem equivalente"],
+    "decisao": "criar item novo"
+  },
+  "requested_metadata": {},
+  "artifacts": {
+    "corpo": { "path": "corpo-issue.md", "sha256": "5b148dcd28b8034c3355476f1b4e5dcf4121dfea2eb3954b7d67e41184070b64" },
+    "laudo": { "path": "laudo.md", "sha256": "88f070a67dbe850a1b1dead2cf4f039c503fcd70845741a2b1b39aef4bcec9f1" }
+  },
+  "review": {
+    "metodo": "revisao propria",
+    "findings": ["sem force-kill no host", "contorno provado pelo build/teste/instalacao 0.81.3"]
+  },
+  "validation": {
+    "procedimento": "handle64 + bun install + ls/du",
+    "resultado": "handle em app.asar confirmado em 4 caminhos; postinstall falha; limpeza parcial",
+    "limitacoes": "componente do ZCode nao identificado"
+  },
+  "publication": {
+    "ferramenta": "tracker-local",
+    "acao": null,
+    "tentativas": [],
+    "numero": null,
+    "url": null,
+    "verified_at": null
+  },
+  "remote": {
+    "estado": "local",
+    "titulo": null,
+    "corpo": null,
+    "metadados": null,
+    "updated_at": null,
+    "divergencias": []
+  },
+  "gaps": [
+    { "motivo": "host ZCode nao reiniciado", "impacto": "residuo de 726 MB permanece", "owner": "host ZCode", "quando": "proximo reinicio" }
+  ],
+  "risks": ["proximo ciclo repetir o diagnostico sem reiniciar o host"]
+}

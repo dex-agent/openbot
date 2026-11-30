@@ -1,0 +1,65 @@
+{
+  "contract": "dex.issue.manifest.v1",
+  "run_id": "20261130-053900-registro-quente-defasado-0813",
+  "previous_run_id": null,
+  "observed_at": "2026-11-30T05:39:00Z",
+  "status": "preparado",
+  "authorization": {
+    "origem": "sessao do projeto no ciclo 0.81.3 (receita rebase-repo-build-release)",
+    "escopo": "TRACKER local offline do openbot",
+    "publicacao_autorizada": false
+  },
+  "target": {
+    "host": "local",
+    "owner_repo": "dex-agent/openbot (workspace)",
+    "visibilidade": null
+  },
+  "item_key": "openbot/registro-quente-defasado-0813",
+  "title": "Registro quente do ciclo 0.81.3 nasceu defasado",
+  "kind": "tarefa",
+  "sources": [
+    { "path": ".agents/HANDOFF.md antes/depois da cura", "revisao": "2026-11-30", "limite": "estado textual" },
+    { "path": "%APPDATA%\\OpenBot\\openbot.db (read-only)", "revisao": "2026-11-30", "limite": "projection_agents=19, projection_thread_messages=1031" },
+    { "path": "gh release view v0.81.3-dex.1", "revisao": "2026-11-30", "limite": "leitura da release publicada" },
+    { "path": "~/.agents/workflow/rebase-repo-build-release v1.0.4 (R12, passos 8-10)", "revisao": "2026-11-30", "limite": "ordem corrigida nesta janela" }
+  ],
+  "deduplication": {
+    "consultas": ["grep no .agents/TRACKER do openbot", "barata scan 25 agentes / 724/724"],
+    "candidatos": ["ISSUE-LOCAL-0001 — sem equivalente", "ISSUE-LOCAL-0002 (handles) — causa diferente"],
+    "decisao": "criar item novo"
+  },
+  "requested_metadata": {},
+  "artifacts": {
+    "corpo": { "path": "corpo-issue.md", "sha256": "55550f0adaeeed8b11a856ace37979e3f2c60b8077607cd3f37881265c089d61" },
+    "laudo": { "path": "laudo.md", "sha256": "0d30ee5000ebf36cc11dbfca2dde9f322cc50b8a0e198724dee0471c1cfbfd84" }
+  },
+  "review": {
+    "metodo": "revisao propria",
+    "findings": ["cura aplicada na mesma janela", "sem gate automatico para o trio quente"]
+  },
+  "validation": {
+    "procedimento": "git show dos commits 6ced62265 e f185c4671; leitura read-only do banco; gh release view",
+    "resultado": "superficies quentes atualizadas; release e instalacao confirmadas",
+    "limitacoes": "sem validador executavel"
+  },
+  "publication": {
+    "ferramenta": "tracker-local",
+    "acao": null,
+    "tentativas": [],
+    "numero": null,
+    "url": null,
+    "verified_at": null
+  },
+  "remote": {
+    "estado": "local",
+    "titulo": null,
+    "corpo": null,
+    "metadados": null,
+    "updated_at": null,
+    "divergencias": []
+  },
+  "gaps": [
+    { "motivo": "sem gate de consistencia quente", "impacto": "proximo ciclo pode divergir", "owner": "dono da receita", "quando": "proximo rebase" }
+  ],
+  "risks": ["janela fria ler versao/release erradas"]
+}
