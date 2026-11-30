@@ -18,9 +18,11 @@ Tags: `#code-review-graph`, `#crg`, `#grafo-estrutural`, `#code-review`, `#impac
 
 ```bash
 code-review-graph status --repo . --data-dir .agents/CODE-REVIEW-GRAPH
-code-review-graph detect-changes --repo . --data-dir .agents/CODE-REVIEW-GRAPH --brief
-code-review-graph impact --repo . --data-dir .agents/CODE-REVIEW-GRAPH --files <paths>
+code-review-graph detect-changes --repo . --brief
+code-review-graph impact --repo . --files <paths>
 ```
+
+No `+dex.4`, `detect-changes`, `impact` e `query` não aceitam `--data-dir` (usam o data dir detectado); `status` e `update` mantêm a flag.
 
 ## Refresh
 
