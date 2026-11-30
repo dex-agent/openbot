@@ -1,0 +1,38 @@
+{
+  "contract": "dex.issue.manifest.v1",
+  "run_id": "20261130-090000-actions-sem-runs-no-fork",
+  "previous_run_id": null,
+  "observed_at": "2026-11-30T09:00:00Z",
+  "status": "preparado",
+  "authorization": {
+    "origem": "revisao de notificacoes do GitHub pedida pelo dono",
+    "escopo": "TRACKER local offline do openbot",
+    "publicacao_autorizada": false
+  },
+  "target": { "host": "local", "owner_repo": "dex-agent/openbot (workspace)", "visibilidade": null },
+  "item_key": "openbot/actions-sem-runs",
+  "title": "Actions nao criam runs no fork desde 28/11",
+  "kind": "bug",
+  "sources": [
+    { "path": "gh api repos/dex-agent/openbot/actions/runs (ultimas 3)", "revisao": "2026-11-30", "limite": "API remota" },
+    { "path": "gh api repos/dex-agent/openbot (pushed_at, disabled, archived)", "revisao": "2026-11-30", "limite": "metadados" },
+    { "path": "gh api repos/dex-agent/openbot/actions/permissions e workflows", "revisao": "2026-11-30", "limite": "estado declarado" },
+    { "path": "githubstatus.com (Actions)", "revisao": "2026-11-30", "limite": "status publico" }
+  ],
+  "deduplication": {
+    "consultas": ["TRACKER do openbot (0001-0005)", "grep actions/runs/CI nos itens"],
+    "candidatos": [],
+    "decisao": "criar item novo"
+  },
+  "requested_metadata": {},
+  "artifacts": {
+    "corpo": { "path": "corpo-issue.md", "sha256": "808f3ab664e7f3467a34e883f30346b1ea3fbbf6ddaaee948639be94cb25a8b4" },
+    "laudo": { "path": "laudo.md", "sha256": "475eded41761651bfc6c7aa00a06aba5d3868f97dabdfff5e86e52b8ad1d01ae" }
+  },
+  "review": { "metodo": "revisao propria", "findings": ["YAML valido", "repo publico/ativo", "sem fila", "status GitHub operacional"] },
+  "validation": { "procedimento": "API runs/permissions/workflows + status page + parse YAML", "resultado": "nenhuma run desde 11-28 23:57Z; nada na fila", "limitacoes": "sem acesso a banner da aba Actions" },
+  "publication": { "ferramenta": "tracker-local", "acao": null, "tentativas": [], "numero": null, "url": null, "verified_at": null },
+  "remote": { "estado": "local", "titulo": null, "corpo": null, "metadados": null, "updated_at": null, "divergencias": [] },
+  "gaps": [{ "motivo": "causa desconhecida", "impacto": "CI cega", "owner": "dono do fork/GitHub", "quando": "antes do proximo rebase" }],
+  "risks": ["push novo sem teste", "notificacoes antigas viram a unica evidencia"]
+}
